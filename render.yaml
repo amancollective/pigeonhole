@@ -1,0 +1,35 @@
+# Lets "Deploy to Render" set up Pigeonhole in a few clicks. Accounts and logs are
+# kept on a disk, which needs one of Render's paid plans.
+services:
+  - type: web
+    name: pigeonhole
+    runtime: node
+    plan: starter
+    buildCommand: echo "Nothing to build"
+    startCommand: node server.mjs
+    healthCheckPath: /health
+    disk:
+      name: pigeonhole-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: HOST
+        value: 0.0.0.0
+      - key: PIGEONHOLE_PASSWORD
+        generateValue: true
+      - key: PIGEONHOLE_SECRET
+        generateValue: true
+      - key: PIGEONHOLE_DATA_DIR
+        value: /var/data
+      - key: PIGEONHOLE_TRUST_PROXY
+        value: "1"
+      - key: PIGEONHOLE_PUBLIC_URL
+        sync: false
+      - key: GOOGLE_CLIENT_ID
+        sync: false
+      - key: GOOGLE_CLIENT_SECRET
+        sync: false
+      - key: MICROSOFT_CLIENT_ID
+        sync: false
+      - key: MICROSOFT_CLIENT_SECRET
+        sync: false

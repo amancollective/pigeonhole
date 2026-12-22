@@ -1,0 +1,35 @@
+name: Something's broken
+description: Pigeonhole isn't doing what it should.
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you do, what did you expect, and what did you see instead?
+    validations:
+      required: true
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where?
+      options:
+        - IMAP accounts
+        - SMTP sending
+        - Gmail
+        - Microsoft 365 or Outlook.com
+        - Webhooks
+        - The dashboard
+        - Running the server
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: What happened
+      description: Say which mail server or provider, and paste the lines from the dashboard's Logs. Never paste a password, token or API key. Remove anything private first.
+  - type: input
+    id: setup
+    attributes:
+      label: Browser, device or system
+      placeholder: e.g. Docker on a VPS, Fastmail and Microsoft 365 accounts

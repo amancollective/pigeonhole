@@ -1,0 +1,36 @@
+{
+  "name": "pigeonhole",
+  "version": "1.0.0",
+  "description": "A self-hosted email API. One REST API for IMAP and SMTP servers, Gmail and Microsoft 365, with webhooks for new mail, replies and bounces. It runs on your servers, so your users' email never passes through anyone else.",
+  "type": "module",
+  "license": "AGPL-3.0-only",
+  "private": true,
+  "author": "Aman Dudeja (https://amandudeja.com)",
+  "homepage": "https://github.com/amancollective/pigeonhole",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/amancollective/pigeonhole.git"
+  },
+  "bugs": {
+    "url": "https://github.com/amancollective/pigeonhole/issues"
+  },
+  "keywords": [
+    "email",
+    "imap",
+    "smtp",
+    "gmail-api",
+    "microsoft-graph",
+    "email-api",
+    "webhooks",
+    "self-hosted"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "node --watch server.mjs",
+    "start": "node server.mjs",
+    "build": "node scripts/build.mjs",
+    "test": "node --test \"test/*.test.js\""
+  }
+}

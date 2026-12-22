@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; font-src 'self'; script-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0E1A2B">
+<title>Pigeonhole</title>
+<link rel="icon" href="../favicon.svg">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="demo-bar" id="demo-bar" hidden>Demo with twelve pretend mailboxes and a pretend app, all in this tab. No real mail is read or sent. <a href="../">About Pigeonhole</a></div>
+<section id="login" class="login" hidden>
+  <img src="../logo.svg" alt="Pigeonhole" width="220" height="53">
+  <form id="login-form">
+    <label>Password <input type="password" id="login-password" autocomplete="current-password" required></label>
+    <button class="btn primary" type="submit">Sign in</button>
+    <p class="error" id="login-error" role="alert"></p>
+  </form>
+</section>
+<div id="shell" class="shell" hidden>
+  <nav class="side" aria-label="Main">
+    <a class="brand" href="#/"><img src="../logo.svg" alt="Pigeonhole" width="160" height="38"></a>
+    <a href="#/accounts" data-nav="accounts">Accounts</a>
+    <a href="#/api" data-nav="api">API</a>
+    <a href="#/webhooks" data-nav="webhooks">Webhooks</a>
+    <a href="#/events" data-nav="events">Events</a>
+    <a href="#/logs" data-nav="logs">Logs</a>
+    <p class="care">Pigeonhole runs on your servers and talks to the mail providers directly. It keeps passwords and tokens sealed, and no copy of the mail.</p>
+  </nav>
+  <main id="main" tabindex="-1"></main>
+</div>
+<p class="toast" id="toast" role="status" hidden></p>
+<script src="../shared/engine.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

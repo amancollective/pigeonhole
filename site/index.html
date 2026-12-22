@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pigeonhole: a self-hosted email API</title>
+  <meta name="description" content="Pigeonhole gives your app one REST API for IMAP and SMTP servers, Gmail and Microsoft 365, with webhooks for new mail, replies and bounces. Free, open source, and it runs on your servers, so your users' email never passes through anyone else.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; font-src 'self'; script-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="theme-color" content="#0E1A2B">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="docs.css">
+</head>
+<body>
+  <header class="top">
+    <img src="logo.svg" alt="Pigeonhole" width="200" height="48">
+    <nav><a href="app/#demo">Try the demo</a><a href="https://github.com/amancollective/pigeonhole#install-it">Install</a><a href="https://github.com/amancollective/pigeonhole#the-api">API</a><a href="https://github.com/amancollective/pigeonhole">GitHub</a></nav>
+  </header>
+  <main>
+    <section class="hero">
+      <h1>Every inbox, one API, your servers.</h1>
+      <p>Pigeonhole gives your app one clean API for IMAP and SMTP servers, Gmail and Microsoft 365. It runs next to your app and talks to the mail providers directly, so your users' email never passes through anyone else.</p>
+      <p class="cta"><a class="btn primary" href="app/#demo">Try the demo</a><a class="btn" href="https://github.com/amancollective/pigeonhole#install-it">Install it</a></p>
+      <img class="shot" src="example.png" alt="Pigeonhole's dashboard with twelve connected accounts across IMAP, Gmail and Microsoft, next to the same GET /v1/messages answer for a Gmail and an IMAP account, and webhooks for a new message, a reply and a bounce." width="1400" height="760">
+    </section>
+    <section class="card">
+      <h2>How it works</h2>
+      <ol class="flow">
+        <li><b>Run Pigeonhole</b> on your own servers, with Docker. It needs no database.</li>
+        <li><b>Connect accounts</b> with an IMAP password, or Google and Microsoft sign-in.</li>
+        <li><b>Call one API.</b> List, read, send and mark mail with REST, the same way for every provider, and get webhooks for new mail, replies and bounces.</li>
+      </ol>
+<pre>curl https://mail.yourapp.com/v1/messages \
+  -G -d account=dana@gmail.com -d unread=true \
+  -H "Authorization: Bearer ph_…"</pre>
+    </section>
+    <section class="card">
+      <h2>What it does</h2>
+      <ul class="feats">
+        <li><b>One API</b>IMAP and SMTP, the Gmail API and Microsoft Graph behind the same endpoints, with messages in one shape.</li>
+        <li><b>Webhooks</b>New mail, replies to what you sent, bounces and sends, posted to your app and signed, with retries.</li>
+        <li><b>Google and Microsoft sign-in</b>Consent, and token refresh, handled. You register your own apps, so nobody else is in the middle.</li>
+        <li><b>Your servers</b>No copy of the mail. Passwords and tokens are sealed on disk with your secret.</li>
+        <li><b>Clear logs</b>Which provider misbehaved, and why, in plain words.</li>
+        <li><b>No dependencies</b>Its own IMAP and SMTP clients, in plain Node.</li>
+      </ul>
+    </section>
+    <section class="card">
+      <h2>Want help?</h2>
+      <p>Pigeonhole is made by Aman Dudeja. To get it set up for your app, get in touch at <a href="https://amandudeja.com">amandudeja.com</a>.</p>
+    </section>
+  </main>
+  <footer class="foot">Pigeonhole is open source under the GNU AGPL, version 3. The demo's accounts, people and messages are made up. Gmail, Google, Microsoft and Microsoft Graph are trademarks of their owners; Pigeonhole isn't connected with them.</footer>
+</body>
+</html>

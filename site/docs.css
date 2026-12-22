@@ -1,0 +1,27 @@
+@font-face { font-family: 'Space Grotesk'; src: url('fonts/space-grotesk.woff2') format('woff2'); font-weight: 300 700; font-display: swap; }
+@font-face { font-family: 'JetBrains Mono'; src: url('fonts/jetbrains-mono-400.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+:root { --bg: #0E1A2B; --card: #132238; --ink: #E9EEF6; --body: #A9B7CB; --mute: #8295AF; --line: rgba(255,255,255,.09); --acc: #FF4F6D; --on-acc: #0E1A2B; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--body); font: 17px/1.6 'Space Grotesk', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+h1, h2 { color: var(--ink); font-weight: 700; letter-spacing: -.03em; line-height: 1.08; }
+h1 { font-size: clamp(36px, 5.6vw, 58px); margin: 0 0 16px; max-width: 14em; }
+h2 { font-size: 26px; margin: 0 0 12px; }
+a { color: var(--acc); }
+code, pre { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 14px; }
+pre { background: #09131F; color: #E9EEF6; border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; overflow: auto; margin: 10px 0 0; }
+.top { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; max-width: 1080px; margin: 0 auto; padding: 22px 24px; }
+.top nav { display: flex; gap: 18px; font-weight: 700; }
+.top nav a { color: var(--ink); text-decoration: none; }
+main { max-width: 1080px; margin: 0 auto; padding: 0 24px 40px; }
+.hero { padding: 30px 0 20px; }
+.hero p { font-size: 19px; max-width: 40em; }
+.cta { display: flex; gap: 10px; flex-wrap: wrap; margin: 22px 0 30px; }
+.btn { display: inline-flex; align-items: center; min-height: 46px; padding: 0 20px; border-radius: 10px; border: 1px solid rgba(255,255,255,.16); background: var(--card); color: var(--ink); text-decoration: none; font-weight: 700; }
+.btn.primary { background: var(--acc); border-color: var(--acc); color: var(--on-acc); }
+.shot { width: 100%; height: auto; border-radius: 16px; border: 1px solid var(--line); }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 26px 28px; margin: 18px 0; }
+.flow { margin: 0; padding-left: 22px; display: grid; gap: 8px; }
+.flow b, .feats b { color: var(--ink); }
+.feats { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 18px; }
+.feats b { display: block; }
+.foot { max-width: 1080px; margin: 0 auto; padding: 10px 24px 40px; color: var(--mute); font-size: 14px; }
